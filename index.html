@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ada y Pixel</title>
+
+<style>
+body{
+  font-family:'Trebuchet MS', Arial, sans-serif;
+  text-align:center;
+  background: linear-gradient(to bottom, #f6f1e8 0%, #dfe8f0 100%);
+  margin:0;
+  padding:0;
+}
+
+h1{
+  margin:28px 0 18px;
+  font-family:'Georgia', serif;
+  font-size:44px;
+  color:#4f5d75;
+  text-shadow:2px 2px 0 #d8cbb8;
+  letter-spacing:0.5px;
+}
+
+.escena{
+  display:none;
+  opacity:0;
+  transition:opacity 0.6s ease-in-out;
+}
+
+.activa{
+  display:block;
+  opacity:1;
+}
+
+.marco-imagen{
+  width:750px;
+  min-height:480px;
+  margin:20px auto;
+  border-radius:20px;
+  overflow:hidden;
+  background:transparent;
+  box-shadow:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+}
+
+.marco-imagen img{
+  max-width:100%;
+  max-height:520px;
+  object-fit:contain;
+  display:block;
+}
+
+button{
+  padding:12px 24px;
+  margin:10px;
+  font-size:16px;
+  font-family:'Trebuchet MS', Arial, sans-serif;
+  cursor:pointer;
+  border:none;
+  border-radius:14px;
+  background:#7c9db0;
+  color:white;
+  box-shadow:0 3px 8px rgba(0,0,0,0.18);
+  transition:all 0.2s ease;
+}
+
+button:hover{
+  transform:scale(1.05);
+  background:#63879d;
+}
+
+button.secundario{
+  background:#a8b6c4;
+}
+
+button.secundario:hover{
+  background:#8fa0b0;
+}
+
+button.final{
+  background:#8d7aa8;
+}
+
+button.final:hover{
+  background:#756291;
+}
+
+p{
+  margin:15px auto;
+  padding:14px 20px;
+  background:#fffdf9;
+  border-radius:18px;
+  font-size:18px;
+  color:#3f4650;
+  max-width:700px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.12);
+  position:relative;
+  line-height:1.45;
+}
+
+p::after{
+  content:"";
+  position:absolute;
+  bottom:-12px;
+  left:50%;
+  transform:translateX(-50%);
+  border-width:12px;
+  border-style:solid;
+  border-color:#fffdf9 transparent transparent transparent;
+}
+</style>
+
+<script>
+function mostrarEscena(id){
+  const escenas = document.querySelectorAll(".escena");
+  escenas.forEach(e => e.classList.remove("activa"));
+
+  const nueva = document.getElementById(id);
+  setTimeout(() => {
+    nueva.classList.add("activa");
+  }, 50);
+}
+
+function reiniciarHistoria(){
+  mostrarEscena("escena1");
+}
+</script>
+
+</head>
+<body>
+
+<h1>Ada y Pixel</h1>
+
+<!-- ESCENA 1 -->
+<div id="escena1" class="escena activa">
+  <div class="marco-imagen">
+    <img src="ada_aburrida.jpg" alt="Ada aburrida">
+  </div>
+
+  <p>Ada está aburrida y no tiene con quién hablar de inteligencia artificial. ¿Qué debería hacer?</p>
+
+  <button onclick="mostrarEscena('galletas')">Comer galletas</button>
+  <button onclick="mostrarEscena('tele')">Ver la tele</button>
+  <button onclick="mostrarEscena('ada_empezando_robot')">Construir algo</button>
+</div>
+
+<!-- GALLETAS -->
+<div id="galletas" class="escena">
+  <div class="marco-imagen">
+    <img src="ada_galletas.jpg" alt="Ada comiendo galletas">
+  </div>
+
+  <p>Las galletas inspiran a Ada... ¡y decide crear un robot!</p>
+
+  <button onclick="mostrarEscena('ada_empezando_robot')">Continuar</button>
+  <button class="secundario" onclick="mostrarEscena('escena1')">⬅ Volver</button>
+</div>
+
+<!-- TELE -->
+<div id="tele" class="escena">
+  <div class="marco-imagen">
+    <img src="ada_tele.jpg" alt="Ada viendo la tele">
+  </div>
+
+  <p>La tele le da una idea a Ada: construir un robot.</p>
+
+  <button onclick="mostrarEscena('ada_empezando_robot')">Continuar</button>
+  <button class="secundario" onclick="mostrarEscena('escena1')">⬅ Volver</button>
+</div>
+
+<!-- ADA EMPEZANDO ROBOT -->
+<div id="ada_empezando_robot" class="escena">
+  <div class="marco-imagen">
+    <img src="ada_empezando_robot.jpg" alt="Ada empezando a construir Pixel">
+  </div>
+
+  <p>Ada empieza a construir a Pixel, su propio robot.</p>
+
+  <button onclick="mostrarEscena('ada_pixel_listo')">Continuar</button>
+</div>
+
+<!-- PIXEL TERMINADO -->
+<div id="ada_pixel_listo" class="escena">
+  <div class="marco-imagen">
+    <img src="ada_pixel_listo.jpg" alt="Pixel terminado">
+  </div>
+
+  <p>¡Pixel está lista! Ada por fin tiene con quién compartir su pasión por la IA.</p>
+
+  <button onclick="mostrarEscena('pixel_inmadura')">Continuar</button>
+</div>
+
+<!-- PIXEL INMADURA -->
+<div id="pixel_inmadura" class="escena">
+  <div class="marco-imagen">
+    <img src="pixel_inmadura.jpg" alt="Pixel inmadura">
+  </div>
+
+  <p>Pixel tiene mucha energía, pero aún es inmadura. Ada debe enseñarle a aprender.</p>
+
+  <p><strong>¿Qué debería enseñarle Ada?</strong></p>
+
+  <button onclick="mostrarEscena('pixel_organiza')">Organizar</button>
+  <button onclick="mostrarEscena('pixel_analiza')">Analizar</button>
+  <button onclick="mostrarEscena('pixel_ayuda')">Ayudar</button>
+</div>
+
+<!-- PIXEL ORGANIZA -->
+<div id="pixel_organiza" class="escena">
+  <div class="marco-imagen">
+    <img src="pixel_organiza.jpg" alt="Pixel aprende a organizar">
+  </div>
+
+  <p>Ada enseña a Pixel a organizar ideas y objetos.</p>
+
+  <button onclick="mostrarEscena('perrito_malo')">Continuar</button>
+  <button class="secundario" onclick="mostrarEscena('pixel_inmadura')">⬅ Volver</button>
+</div>
+
+<!-- PIXEL ANALIZA -->
+<div id="pixel_analiza" class="escena">
+  <div class="marco-imagen">
+    <img src="pixel_analiza.jpg" alt="Pixel aprende a analizar">
+  </div>
+
+  <p>Ada enseña a Pixel a observar y analizar información.</p>
+
+  <button onclick="mostrarEscena('perrito_malo')">Continuar</button>
+  <button class="secundario" onclick="mostrarEscena('pixel_inmadura')">⬅ Volver</button>
+</div>
+
+<!-- PIXEL AYUDA -->
+<div id="pixel_ayuda" class="escena">
+  <div class="marco-imagen">
+    <img src="pixel_ayuda.jpg" alt="Pixel aprende a ayudar">
+  </div>
+
+  <p>Ada enseña a Pixel que aprender también sirve para ayudar.</p>
+
+  <button onclick="mostrarEscena('perrito_malo')">Continuar</button>
+  <button class="secundario" onclick="mostrarEscena('pixel_inmadura')">⬅ Volver</button>
+</div>
+
+<!-- PERRITO ENFERMO -->
+<div id="perrito_malo" class="escena">
+  <div class="marco-imagen">
+    <img src="perrito_malo.jpg" alt="Ada y Pixel encuentran a un perrito enfermo">
+  </div>
+
+  <p>
+    Ada y Pixel salen a pasear y encuentran a un perrito que no se encuentra bien.
+    <br><strong>¿Qué deberían hacer?</strong>
+  </p>
+
+  <button onclick="mostrarEscena('perrito_analizar')">Analizar la situación</button>
+  <button onclick="mostrarEscena('perrito_vete')">Ir al veterinario</button>
+</div>
+
+<!-- OPCIÓN ANALIZAR -->
+<div id="perrito_analizar" class="escena">
+  <div class="marco-imagen">
+    <img src="perrito_analizar.jpg" alt="Pixel analiza la situación del perrito">
+  </div>
+
+  <p>Pixel analiza la situación y comprende que el perrito necesita ayuda profesional.</p>
+
+  <button onclick="mostrarEscena('ada_vete')">Llevarlo al veterinario</button>
+  <button class="secundario" onclick="mostrarEscena('perrito_malo')">⬅ Volver</button>
+</div>
+
+<!-- OPCIÓN IR AL VETERINARIO -->
+<div id="perrito_vete" class="escena">
+  <div class="marco-imagen">
+    <img src="perrito_vete.jpg" alt="Ada decide llevar al perrito al veterinario">
+  </div>
+
+  <p>Ada decide actuar rápido y llevar al perrito al veterinario.</p>
+
+  <button onclick="mostrarEscena('ada_vete')">Continuar</button>
+  <button class="secundario" onclick="mostrarEscena('perrito_malo')">⬅ Volver</button>
+</div>
+
+<!-- VETERINARIO -->
+<div id="ada_vete" class="escena">
+  <div class="marco-imagen">
+    <img src="ada_vete.jpg" alt="El perrito recibe atención en el veterinario">
+  </div>
+
+  <p>En el veterinario, el perrito recibe el cuidado que necesita. Ada y Pixel se alegran al saber que está bien.</p>
+
+  <button onclick="mostrarEscena('ada_fin')">Continuar</button>
+</div>
+
+<!-- FINAL -->
+<div id="ada_fin" class="escena">
+  <div class="marco-imagen">
+    <img src="ada_fin.jpg" alt="Ada, Pixel y el perrito juntos en casa">
+  </div>
+
+  <p>Desde ese día, Ada ya no volvió a sentirse sola: tenía a Pixel y al perrito, y por fin tenía con quién compartir su pasión por la inteligencia artificial.</p>
+
+  <p><strong>Pixel ayudó a analizar la situación, pero fue Ada quien tomó la decisión correcta. La inteligencia artificial puede ayudar, pero las decisiones siempre pertenecen a las personas.</strong></p>
+
+  <button class="final" onclick="reiniciarHistoria()">🔄 Reiniciar historia</button>
+</div>
+
+</body>
+</html>
